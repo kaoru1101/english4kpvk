@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Digital Learning Module</title>
+  <style>
+body {
+  margin: 0;
+  font-family: "Poppins", "Nunito", sans-serif;
+  background: linear-gradient(135deg, #0d1117, #1a1f2c, #111827);
+  background-attachment: fixed;
+  background-size: cover;
+  color: #E5E7EB;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ===== Хедер ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(12px);
+  color: white;
+  padding: 16px 40px;
+  border-radius: 0 0 10px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-left img, .header-right img {
+  width: 52px;
+  height: 52px;
+  border-radius: 100%;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+.header-left span, .header-right span {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+/* ===== Навигация ===== */
+nav {
+  display: flex;
+  gap: 20px;
+}
+nav a {
+  font-weight: 600;
+  text-decoration: none;
+  color: #E5E7EB;
+  position: relative;
+  transition: all 0.3s ease;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #a855f7);
+  transition: width 0.3s ease;
+}
+nav a:hover {
+  color: #fff;
+}
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ===== Сетка карточек ===== */
+main { 
+  flex: 1;
+  max-width: 1280px;
+  margin: auto;
+  padding: 50px 25px;
+}
+.units-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+/* ===== Карточка ===== */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  transition: all 0.35s ease;
+  backdrop-filter: blur(10px);
+}
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.6);
+}
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.card h3 {
+  color: #fff;
+  margin: 16px 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ===== Кнопки уроков ===== */
+.lessons {
+  margin-top: auto;
+  padding: 15px 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.lesson-btn {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  border: none;
+  letter-spacing: 0.5px;
+  transition: all 0.35s ease;
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+}
+.lesson-btn:hover {
+  background: linear-gradient(135deg, #3b82f6, #9333ea);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+}
+.lesson-btn:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+/* ===== Контент урока ===== */
+/* ===== Контент урока ===== */
+#lesson-content {
+  display: none;
+  max-width: 900px;
+  margin: 30px auto;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+  backdrop-filter: blur(12px);
+  line-height: 1.7;
+
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  box-sizing: border-box;
+}
+
+/* Заголовки */
+#lesson-content h2 {
+  font-size: 28px;
+  margin-bottom: 16px;
+  font-weight: 700;
+  color: #60a5fa; /* небесно-синий */
+}
+#lesson-content h3 {
+  font-size: 22px;
+  margin: 18px 0 12px;
+  font-weight: 600;
+  color: #fbbf24; /* янтарный */
+}
+#lesson-content h4 {
+  font-size: 18px;
+  margin: 14px 0 10px;
+  font-weight: 600;
+  color: #34d399; /* изумрудный */
+}
+
+/* Ссылки */
+#lesson-content a {
+  color: #93c5fd; /* светло-голубой */
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+#lesson-content a:hover {
+  color: #a78bfa; /* сиреневый при наведении */
+}
+#lesson-content * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#lesson-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 12px;
+}
+#lesson-content th, 
+#lesson-content td {
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+/* ===== Кнопка Назад ===== */
+.back-btn {
+  margin-top: 25px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  border: none;
+  letter-spacing: 0.5px;
+  transition: all 0.35s ease;
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+}
+.back-btn:hover {
+  background: linear-gradient(135deg, #3b82f6, #9333ea);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+}
+
+/* ===== Футер ===== */
+footer {
+  background: rgba(17, 24, 39, 0.9);
+  color: #ffffff;
+  text-align: center;
+  padding: 18px;
+  font-size: 14px;
+  margin-top: auto;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+footer p {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #9ca3af;
+}
+footer p span {
+  background: linear-gradient(90deg, #3b82f6, #9333ea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(147, 51, 234, 0.6), 0 0 20px rgba(59, 130, 246, 0.6);
+}
+/* ====== Адаптив ====== */
+
+/* планшеты */
+@media (max-width: 900px) {
+  .units-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* телефоны */
+@media (max-width: 768px) {
+  header {
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+  .header-left, .header-right {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .header-left span, .header-right span {
+    font-size: 14px;
+  }
+  nav {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  nav a {
+    font-size: 14px;
+  }
+
+  #lesson-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto;
+    padding: 16px;
+  }
+}
+
+/* маленькие телефоны */
+@media (max-width: 480px) {
+  .units-grid {
+    grid-template-columns: 1fr;
+  }
+  .card h3 {
+    font-size: 16px;
+  }
+  .lesson-btn {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+  .header-left span, .header-right span {
+    font-size: 12px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="imgs/cl1.jpeg" alt="Логотип 1">
+    <span>КГКП «Костанайский политехнический высший колледж»</span>
+  </div>
+
+  <nav>
+    <a href="#" onclick="openLesson('References', `<p><b>References</b><br>1. Edith Cowan University. (2025). Technology Advancements: The Pros and Cons. Retrieved from <a href=https://www.ecu.edu.au/study/technology-advancements>https://www.ecu.edu.au/study/technology-advancements</a><br>Text adapted and revised for the teaching manual.<br>2. Wayground. (2025). Quiz on Reading Comprehension: Advantages and Disadvantages of Information Technology. Available at: <a href=https://wayground.com/admin/quiz/68bb3a2efaa40fcd8a39ba6d>https://wayground.com/admin/quiz/68bb3a2efaa40fcd8a39ba6d</a><br>3. Azar, B. S., & Hagen, S. A. (2017). Understanding and Using English Grammar (5th ed.). Pearson Education.<br>4. Merriam-Webster Dictionary. (2025). Definitions of technology-related terms. Retrieved from <a href=https://www.merriam-webster.com>https://www.merriam-webster.com</a><br>5. BBC Learning English. (2025). 6 Minute English: Can climate change affect our mental health? Retrieved from <a href=https://downloads.bbc.co.uk/learningenglish/features/6min/250612_6_minute_english_can_climate_change_affect_our_mental_health_download.mp3>https://twi.kz/95V7</a><br>Text and audio adapted for the lesson.<br>6. National Geographic. (2025). Climate Change Explained. Retrieved from <a href=https://www.youtube.com/watch?v=G4H1N_yXBiA>https://www.youtube.com/watch?v=G4H1N_yXBiA</a><br>Used to introduce environmental problems.<br>7. Merriam-Webster Dictionary. (2025). Definitions of environmental and disaster-related terms. Retrieved from <a href=https://www.merriam-webster.com>https://www.merriam-webster.com</a><br>8. Kurzgesagt – In a Nutshell. (2021). Global Warming Explained [Video]. YouTube. <a href=https://www.youtube.com/watch?v=yiw6_JakZFc>https://www.youtube.com/watch?v=yiw6_JakZFc</a><br>9. NASA. (n.d.). The Causes of Climate Change. NASA Climate Change: Vital Signs of the Planet. <a href=https://climate.nasa.gov/causes/>https://climate.nasa.gov/causes/</a><br>10. United Nations. (n.d.). What is Climate Change? UN Climate Change. <a href=https://www.un.org/en/climatechange/what-is-climate-change>https://www.un.org/en/climatechange/what-is-climate-change</a><br>11. European Environment Agency. (n.d.). Climate Change Mitigation. EEA. <a href=https://www.eea.europa.eu/themes/climate/mitigation>https://www.eea.europa.eu/themes/climate/mitigation</a><br>12. Our World in Data. (n.d.). CO₂ and Other Greenhouse Gas Emissions. <a href=https://ourworldindata.org/co2-and-other-greenhouse-gas-emissions>https://ourworldindata.org/co2-and-other-greenhouse-gas-emissions</a><br>13. Adapted educational text – Virtual Reality in Museums (учебная адаптация для студентов).<br>14. The Louvre. Online Tours. Retrieved from: <a href=https://www.louvre.fr/en/online-tours>https://www.louvre.fr/en/online-tours</a><br>15. The Metropolitan Museum of Art. The Met 360° Project. Retrieved from: <a href=https://www.metmuseum.org/art/online-features/met-360-project>https://www.metmuseum.org/art/online-features/met-360-project</a><br>16. Google Arts & Culture. Explore museums and exhibitions online. Retrieved from: <a href=https://artsandculture.google.com/>https://artsandculture.google.com/</a><br>17. YouTube. (2016). A Plastic Ocean – Official Trailer. Retrieved from: <a href=https://www.youtube.com/watch?v=6zrn4-FfbXw>https://www.youtube.com/watch?v=6zrn4-FfbXw</a><br>18. Listening Exercise: Plastic Recycling (Project 4 – Test 5, Ex. 4). Retrieved from: <a href=https://english-practice.net/wp-content/uploads/2021/10/Project-4-test-5-45-ex4.mp3>https://english-practice.net/wp-content/uploads/2021/10/Project-4-test-5-45-ex4.mp3</a><br>19. TED-Ed. How playing an instrument benefits your brain (4:44 мин.)  <a href=https://youtu.be/R0JKCYZ8hng>https://youtu.be/R0JKCYZ8hng</a><br>20. British Council. Reported Speech  <a href=https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/reported-speech>https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/reported-speech</a><br>Cambridge Dictionary. Reported Speech Explanation  <a href=https://dictionary.cambridge.org/grammar/british-grammar/reported-speech>https://dictionary.cambridge.org/grammar/british-grammar/reported-speech</a><br>21. E-history.kz – Electronic History of Kazakhstan. <a href=https://e-history.kz/en/prominent-figures/show/12736>https://e-history.kz/en/prominent-figures/show/12736</a><br>22. Britannica. Kanysh Satpayev – Kazakh Geologist. Retrieved from <a href=https://www.britannica.com/biography/Kanysh-Satpayev>https://www.britannica.com/biography/Kanysh-Satpayev</a><br>23. Reduce Stress In 2 Minutes – YouTube  <a href=https://www.youtube.com/watch?v=8IgMwbGnDcQ>https://www.youtube.com/watch?v=8IgMwbGnDcQ</a><br>24. Stress Management – American Psychological Association (APA)  <a href=https://www.apa.org/topics/stress>https://www.apa.org/topics/stress</a><br>25. 10 Stress Busters – NHS (UK National Health Service)  <a href=https://www.nhs.uk/mental-health/self-help/tips-and-support/10-stress-busters>https://www.nhs.uk/mental-health/self-help/tips-and-support/10-stress-busters</a><br>26. Kurzgesagt – In a Nutshell. Explains the basics of nanotechnology, its applications, and potential risks. Link: <a href=https://www.youtube.com/watch?v=dQhhcgn8YZo>https://www.youtube.com/watch?v=dQhhcgn8YZo</a><br>27. Official website presenting applications of nanotechnology in medicine, electronics, energy, and environment. Link: <a href=https://www.nano.gov/about-nanotechnology/applications-nanotechnology>https://www.nano.gov/about-nanotechnology/applications-nanotechnology</a><br>28. Provides foundational knowledge about nanoparticles, nanostructures, and their unique properties. Link: <a href=https://www.amazon.com/Basic-Principles-Nanotechnology-Wesley-Sanders/dp/1138483613>https://www.amazon.com/Basic-Principles-Nanotechnology-Wesley-Sanders/dp/1138483613</a><br>29. Covers synthesis, applications, benefits, and risks of nanomaterials in different industries. Link: <a href=https://link.springer.com/book/10.1007/978-3-031-62627-2>https://link.springer.com/book/10.1007/978-3-031-62627-2</a><br>30. Discusses practical applications, advantages, and challenges of nanotechnology in medicine, electronics, and environmental protection. Link: <a href=https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9865684/>https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9865684/</a><br>31. Link: <a href=https://www.youtube.com/watch?v=htjRUL3neMg>https://www.youtube.com/watch?v=htjRUL3neMg</a><br>32. Text prepared by teacher: Robotics: Applications, Benefits, and Challenges. Custom educational text for students covering applications in Industry, Healthcare, Service Sector, and Exploration, as well as benefits, challenges, and future prospects.<br>33. National Robotics Initiative (USA) – information about robotics applications and innovation: <a href=https://www.nsf.gov/robotics>https://www.nsf.gov/robotics</a><br>34. Robotics in Healthcare – examples of robots in medicine: <a href=https://ep.jhu.edu/news/robots-making-a-difference-in-healthcare>https://ep.jhu.edu/news/robots-making-a-difference-in-healthcare</a></p>`)">References</a>
+    <a href="#" onclick="openLesson('Content', `<p>Unit 1. IT: Pros and Cons<br>Lesson 1: Advantages and Disadvantages of Information Technology (2 hours)<br><br>Unit 2. Natural Disasters<br>Lesson 2: Environmental Issues and Natural Disasters in Kazakhstan (2 hours)<br>Lesson 3: Global Warming – Topic Vocabulary (2 hours)<br><br>Unit 3. Virtual Reality<br>Lesson 4: Virtual Reality Exhibitions – Exploring the Future (2 hours)<br><br>Unit 4. Mining and Environment<br>Lesson 5: Mining, Plastics, and the Environment (2 hours)<br><br>Unit 5. Reading for Pleasure<br>Lesson 6: A Scientific Video Review – Reported Speech (2 hours)<br><br>Unit 6. Electronics and Automation<br>Lesson 7: Kanysh Satbayev – Father of Kazakh Geology (2 hours)<br>Lesson 8: Giving Advice on How to Reduce Stress (Psychology) (2 hours)<br><br>Unit 7. Breakthrough Technologies<br>Lesson 9: Nanotechnology – Making a PPT (2 hours)<br>Lesson 10: Robotics (2 hours)<br><br>Unit 8. EnergyX. Subunit. Things you did not know about Energy and Power<br>Lesson 11: Things you did not know about Energy and Power (2 hours)<br>Lesson 12: Solar System (2 hours)<br><br>Unit 9. Materials Production. Subunit. Materials<br>Lesson 13: Grammar in context. Active and Passive Voice Perfect forms (2 hours)<br><br>Unit 10. Work and inventions. Subunit. Various occupations<br>Lesson 14: Various occupations (2 hours)<br>Lesson 15: Work and inventions (2 hours)<br><br>Unit 11. Architecture and Construction. Subunit. Building materials<br>Lesson 16: Building materials (2 hours)<br><br>Unit 12. Transport for Tomorrow<br>Lesson 17: City Transport (2 hours)<br>Lesson 18: Aircraft (2 hours)</p>`)">Content</a>
+    <a href="#" onclick="openLesson('Пояснительная записка', `<p><br>Учебное пособие по английскому языку предназначено для студентов 1 курса технико-технологического направления. Пособие используется в рамках учебной рабочей программы дисциплины «Иностранный язык» как вспомогательный ресурс для углубления знаний, развития практических навыков и повышения мотивации студентов к изучению иностранного языка.<br><br><b>Цель пособия:</b><br>Содействовать комплексному развитию иноязычной коммуникативной компетенции студентов, включающей все виды речевой деятельности: чтение, аудирование, письмо и говорение, а также навыки критического мышления, коммуникации, коллаборации и креативности.<br><br><b>Задачи пособия:</b><br>➢ Развивать все виды речевой деятельности: аудирование, говорение, чтение и письмо — во взаимосвязи.<br>➢ Формировать профессионально-ориентированный лексический минимум и навыки его применения в контексте будущей специальности.<br>➢ Повышать уровень цифровой грамотности через включение онлайн-ресурсов, интерактивных и мультимедийных заданий.<br>➢ Способствовать развитию навыков 4К (критическое мышление, коммуникация, креативность, коллаборация).<br>➢ Сформировать у студентов навыки самостоятельного поиска информации, работы над мини-проектами и участия в командной деятельности.<br><br><b>Актуальность пособия:</b><br>Современные требования к выпускнику колледжа предполагают не только овладение профессиональными компетенциями, но и уверенное владение иностранным языком, особенно английским — языком международного общения, технологий и цифровых инноваций. В условиях цифровизации и глобализации возрастают требования к подготовке специалистов, способных свободно взаимодействовать в профессиональной и межкультурной среде. Развитие языковой компетенции в сочетании с критическим мышлением, цифровой грамотностью и командной работой делает учебное пособие важным инструментом подготовки конкурентоспособных специалистов среднего звена.<br><br><b>Новизна пособия</b> заключается в интеграции профессионально-ориентированного содержания, связанного с актуальными темами цифровизации и технологий; сочетании традиционных форм обучения с цифровыми ресурсами (онлайн-тесты, видеоматериалы, мультимедиа); комплексном развитии всех видов речевой деятельности; ориентации на формирование 4К-навыков, необходимых будущим специалистам; междисциплинарности и практико-ориентированности материала.<br><br><b>Концепция пособия</b> основана на принципах:<br>➢ коммуникативности – обучение через практическое взаимодействие и реальные ситуации;<br>➢ системности и комплексности – гармоничное развитие чтения, аудирования, письма и говорения;<br>➢ профессиональной направленности – отбор текстов и заданий, связанных с будущей сферой деятельности студентов;<br>➢ интерактивности – активное использование онлайн-ресурсов, мультимедийных материалов и цифровых инструментов;<br>➢ междисциплинарности – объединение языковой подготовки с освоением знаний о современных технологиях;<br>➢ личностно-ориентированного подхода – развитие самостоятельности, критического мышления, креативности и умения работать в команде.</p>`)">Introduction</a>
+  </nav>
+
+  <div class="header-right">
+    <span>КГКП «Костанайский колледж сферы обслуживания»</span>
+    <img src="imgs/cl2.png" alt="Логотип 2">
+  </div>
+</header>
+
+<main id="lessons-page">
+  <div class="units-grid" id="units-container"></div>
+</main>
+
+<div id="lesson-content">
+  <h2 id="lesson-title"></h2>
+  <div id="lesson-text"></div>
+  <button class="back-btn" onclick="goBack()">⬅ Назад</button>
+</div>
+
+<footer>
+  <p>created by <span>Aigul Zhakenovna</span></p>
+</footer>
+
+<script>
+async function loadLessons() {
+  const res = await fetch("lessons.json");
+  const data = await res.json();
+  const container = document.getElementById("units-container");
+  container.innerHTML = "";
+
+  data.units.forEach((unit) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    // картинка
+    const img = document.createElement("img");
+    img.src = unit.image;
+    card.appendChild(img);
+
+    // заголовок юнита
+    const title = document.createElement("h3");
+    title.textContent = unit.title;
+    card.appendChild(title);
+
+    // кнопки уроков
+    const lessons = document.createElement("div");
+    lessons.className = "lessons";
+    unit.subtopics.forEach((lesson, i) => {
+      const btn = document.createElement("button");
+      btn.className = "lesson-btn";
+      btn.textContent = "Lesson " + lesson.number;
+      btn.onclick = () => openLesson(lesson.title, lesson.content);
+      lessons.appendChild(btn);
+    });
+
+    card.appendChild(lessons);
+    container.appendChild(card);
+  });
+}
+
+function openLesson(title, content) {
+  document.getElementById("lessons-page").style.display = "none";
+  document.getElementById("lesson-content").style.display = "block";
+  document.getElementById("lesson-title").innerText = title;
+  document.getElementById("lesson-text").innerHTML = content;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goBack() {
+  document.getElementById("lesson-content").style.display = "none";
+  document.getElementById("lessons-page").style.display = "block";
+}
+
+loadLessons();
+</script>
+
+</body>
+</html>
